@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irish Employment Law | Exam Flashcards & Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather for legal authority feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .legal-serif {
+            font-family: 'Merriweather', serif;
+        }
+        /* 3D Flip Card Styles */
+        .perspective-1000 {
+            perspective: 1200px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom subtle scrollbar for back of card if text is long on mobile */
+        .card-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .card-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .card-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation / Header -->
+    <header class="bg-slate-900 text-white shadow-md border-b border-slate-800 sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                    <i class="fa-solid fa-scale-balanced text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Irish Employment Law</h1>
+                    <p class="text-xs text-slate-400">WRC Case Law, Statutes & Q1–Q5 Exam Prep</p>
+                </div>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700">
+                <button id="tab-flashcards" onclick="switchMode('flashcards')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Flashcards
+                </button>
+                <button id="tab-quiz" onclick="switchMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-bolt mr-1.5"></i>Quick Quiz
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+        <!-- Category Filter & Progress Bar Section -->
+        <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 flex flex-col gap-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <!-- Category Pills -->
+                <div class="flex flex-wrap gap-1.5" id="category-filters">
+                    <button onclick="setCategory('All')" data-cat="All" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition">
+                        All Cards (36)
+                    </button>
+                    <button onclick="setCategory('Statutes & Years')" data-cat="Statutes & Years" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Statutes & Years
+                    </button>
+                    <button onclick="setCategory('WRC Case Law')" data-cat="WRC Case Law" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        WRC Case Law
+                    </button>
+                    <button onclick="setCategory('Time Limits & Caps')" data-cat="Time Limits & Caps" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Time Limits & Caps
+                    </button>
+                    <button onclick="setCategory('Exam Q1–Q5 Blueprints')" data-cat="Exam Q1–Q5 Blueprints" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Exam Q1–Q5 Blueprints
+                    </button>
+                </div>
+
+                <!-- Study Still Learning Toggle -->
+                <div id="learning-toggle-wrapper" class="flex items-center justify-between md:justify-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+                    <label class="inline-flex items-center cursor-pointer select-none">
+                        <input type="checkbox" id="toggle-learning-only" onchange="toggleLearningOnly()" class="sr-only peer">
+                        <div class="relative w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-500"></div>
+                        <span class="ms-2 text-xs font-medium text-slate-700">Study "Still Learning" Only</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Overall Mastery Progress Bar -->
+            <div class="flex flex-col gap-1.5">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="font-semibold text-slate-600">Exam Readiness Mastery</span>
+                    <span class="font-bold text-emerald-700" id="mastery-stats">0 / 36 Mastered (0%)</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden border border-slate-200/60">
+                    <div id="mastery-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FLASHCARD STUDY VIEW -->
+        <section id="view-flashcards" class="flex-1 flex flex-col items-center justify-center gap-5">
+            
+            <!-- Empty state if "Still Learning Only" has 0 cards -->
+            <div id="empty-state" class="hidden w-full max-w-2xl bg-white rounded-3xl p-8 sm:p-12 text-center shadow-sm border border-slate-200">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="text-xl font-bold text-slate-900 mb-2">All Cards Mastered in This Filter!</h2>
+                <p class="text-sm text-slate-600 mb-6 max-w-md mx-auto">You have marked every card in this selection as mastered. Switch off "Still Learning Only" to review all cards, or reset your progress.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="document.getElementById('toggle-learning-only').checked = false; toggleLearningOnly();" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition">
+                        Show All Cards
+                    </button>
+                    <button onclick="resetProgress()" class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200 transition">
+                        Reset Mastery Progress
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Flashcard Container -->
+            <div id="card-stage" class="w-full max-w-2xl flex flex-col gap-4">
+                <!-- Top Card Counter & Utility Controls -->
+                <div class="flex items-center justify-between px-1">
+                    <span id="card-counter" class="text-xs font-bold uppercase tracking-wider text-slate-500">Card 1 of 36</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shuffleDeck()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-shuffle text-amber-500"></i> Shuffle Deck
+                        </button>
+                        <button onclick="resetProgress()" title="Reset mastery status" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:bg-rose-50 text-xs font-semibold shadow-sm transition">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Flip Card -->
+                <div class="perspective-1000 w-full h-[360px] sm:h-[380px] cursor-pointer select-none" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+                        
+                        <!-- FRONT FACE -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden bg-white rounded-3xl shadow-md border border-slate-200/90 p-6 sm:p-10 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="front-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                                    Statutes & Years
+                                </span>
+                                <span id="front-status-pill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                                    Still Learning
+                                </span>
+                            </div>
+
+                            <div class="my-auto text-center px-2">
+                                <p class="text-[11px] font-bold uppercase tracking-widest text-amber-600 mb-2" id="front-sublabel">PROMPT / ISSUE</p>
+                                <h2 id="front-text" class="legal-serif text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                                    Loading card...
+                                </h2>
+                            </div>
+
+                            <div class="flex items-center justify-center text-xs text-slate-400 font-medium gap-2">
+                                <i class="fa-solid fa-hand-pointer"></i>
+                                <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-sans">Space</kbd> to flip</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK FACE -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl shadow-lg border border-slate-800 p-6 sm:p-9 flex flex-col justify-between">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                                <span id="back-badge" class="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                                    Exam Answer & Authority
+                                </span>
+                                <span class="text-xs text-slate-400">
+                                    <i class="fa-solid fa-rotate mr-1"></i>Flip back
+                                </span>
+                            </div>
+
+                            <div class="my-auto overflow-y-auto card-scroll pr-1 py-2">
+                                <div id="back-text" class="text-sm sm:text-base text-slate-100 leading-relaxed space-y-2.5">
+                                    Loading answer...
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                                <span id="back-tip" class="italic text-amber-300/90">Exam Tip: Always cite exact years.</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Confidence / Spaced Repetition Controls -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="markConfidence(false)" id="btn-still-learning" class="py-3 px-4 rounded-2xl bg-white border-2 border-amber-400/70 text-amber-800 hover:bg-amber-50 font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+                        <span>Still Learning</span>
+                    </button>
+                    <button onclick="markConfidence(true)" id="btn-mastered" class="py-3 px-4 rounded-2xl bg-emerald-600 border-2 border-emerald-600 text-white hover:bg-emerald-700 font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Mastered</span>
+                    </button>
+                </div>
+
+                <!-- Previous / Next Navigation Bar -->
+                <div class="flex items-center justify-between gap-3 pt-1">
+                    <button onclick="prevCard()" class="flex-1 py-3 px-5 rounded-2xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left text-slate-400"></i>
+                        <span>Previous</span>
+                    </button>
+                    <button onclick="nextCard()" class="flex-1 py-3 px-5 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                        <span>Next</span>
+                        <i class="fa-solid fa-arrow-right text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK QUIZ MODE VIEW -->
+        <section id="view-quiz" class="hidden flex-1 flex flex-col items-center justify-center">
+            <div class="w-full max-w-2xl bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-9 flex flex-col gap-6">
+                
+                <!-- Quiz Header -->
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <span id="quiz-category-label" class="text-xs font-bold uppercase tracking-wider text-amber-600">Quick Exam Self-Test</span>
+                        <h2 class="text-lg font-bold text-slate-900 mt-0.5" id="quiz-progress-text">Question 1 of 10</h2>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-500 block">Score</span>
+                        <span id="quiz-score-badge" class="text-base font-bold text-emerald-600">0 / 0</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Question Body -->
+                <div id="quiz-active-area" class="flex flex-col gap-5">
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70">
+                        <p class="text-xs font-semibold text-slate-400 uppercase mb-1.5" id="quiz-prompt-type">Identify the Statute / Rule / Case</p>
+                        <h3 id="quiz-question-text" class="legal-serif text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            Question loading...
+                        </h3>
+                    </div>
+
+                    <!-- 4 Multiple Choice Options -->
+                    <div id="quiz-options" class="flex flex-col gap-2.5">
+                        <!-- Buttons injected via JS -->
+                    </div>
+
+                    <!-- Explanation Banner (Shown after answering) -->
+                    <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm border">
+                        <p id="quiz-feedback-title" class="font-bold mb-1"></p>
+                        <p id="quiz-feedback-detail" class="text-xs sm:text-sm leading-relaxed"></p>
+                    </div>
+
+                    <!-- Next Quiz Question Button -->
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-2xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition flex items-center gap-2">
+                            <span>Next Question</span>
+                            <i class="fa-solid fa-arrow-right text-amber-400"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Summary Screen -->
+                <div id="quiz-summary-area" class="hidden text-center py-6 flex flex-col items-center gap-4">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900">Quiz Round Complete!</h3>
+                    <p id="quiz-final-score" class="text-base text-slate-600">You scored 8 out of 10 (80%).</p>
+                    <div class="flex flex-wrap justify-center gap-3 mt-2">
+                        <button onclick="startQuiz()" class="px-6 py-3 rounded-2xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5 text-amber-400"></i>New 10-Question Round
+                        </button>
+                        <button onclick="switchMode('flashcards')" class="px-6 py-3 rounded-2xl bg-slate-100 text-slate-800 font-semibold text-sm hover:bg-slate-200 transition">
+                            Back to Flashcards
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Keyboard Shortcut Hint -->
+    <footer class="py-4 text-center text-xs text-slate-400">
+        Shortcuts: <span class="font-semibold text-slate-500">Space</span> to Flip &bull; <span class="font-semibold text-slate-500">&larr; / &rarr;</span> Previous / Next Card &bull; Progress saved automatically in browser
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. COMPLETE DECK OF 36 EXAM FLASHCARDS
+        // ==========================================
+        const FLASHCARDS = [
+            // --- CATEGORY 1: STATUTES & YEARS (13 Cards) ---
+            {
+                id: 1,
+                category: "Statutes & Years",
+                sublabel: "Principal Dismissal Statute",
+                front: "Unfair Dismissals Acts (Years & Core Sections)",
+                back: `<p><strong class="text-amber-400">Unfair Dismissals Acts 1977–2015</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>s.1(b):</strong> Defines constructive dismissal.</li>
+                         <li><strong>s.2(1)(a):</strong> Requires 52 weeks' continuous service (exemptions: pregnancy, whistleblowing, trade union activity).</li>
+                         <li><strong>s.6(1):</strong> Presumption that dismissal is unfair unless employer proves substantial grounds.</li>
+                         <li><strong>s.6(4):</strong> Fair grounds — capability, conduct (s.6(4)(b)), redundancy (s.6(4)(c)), statutory illegality.</li>
+                         <li><strong>s.6(7):</strong> Weighs reasonableness of employer conduct & fair procedures.</li>
+                       </ul>`,
+                tip: "Never write 'Unfair Dismissals Act' without 1977–2015!",
+                quizAnswer: "Unfair Dismissals Acts 1977–2015"
+            },
+            {
+                id: 2,
+                category: "Statutes & Years",
+                sublabel: "Redundancy Legislation",
+                front: "Redundancy Payments Acts (Years & Key Sections)",
+                back: `<p><strong class="text-amber-400">Redundancy Payments Acts 1967–2014</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>s.7:</strong> Defines genuine redundancy (closure, cessation of role, or diminished need for staff of a particular kind).</li>
+                         <li><strong>s.9(1)(b):</strong> Expiry of a fixed-term contract without renewal counts as a dismissal.</li>
+                         <li><strong>Entitlement:</strong> Requires 2 years' (104 weeks') service; 2 weeks' pay per year + 1 bonus week (capped at €600/week).</li>
+                       </ul>`,
+                tip: "Pair with s.6(4)(c) UDA 1977–2015 in Q1 redundancy answers.",
+                quizAnswer: "Redundancy Payments Acts 1967–2014"
+            },
+            {
+                id: 3,
+                category: "Statutes & Years",
+                sublabel: "WRC & Labour Court Forum Statute",
+                front: "Workplace Relations Act (Year & Key Sections)",
+                back: `<p><strong class="text-amber-400">Workplace Relations Act 2015</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Established the Workplace Relations Commission (WRC) as the single body of first instance.</li>
+                         <li><strong>s.41:</strong> Referring complaints to a WRC Adjudication Officer within 6 months (extendable to 12 months for reasonable cause).</li>
+                         <li><strong>s.44:</strong> Appeals to the Labour Court within 42 days of the WRC decision.</li>
+                       </ul>`,
+                tip: "Essential citation for Q2 (WRC claims & time limits).",
+                quizAnswer: "Workplace Relations Act 2015"
+            },
+            {
+                id: 4,
+                category: "Statutes & Years",
+                sublabel: "Workplace Discrimination Statute",
+                front: "Employment Equality Acts (Years, 9 Grounds & s.16(3))",
+                back: `<p><strong class="text-amber-400">Employment Equality Acts 1998–2021</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>9 Grounds:</strong> Gender, Civil Status, Family Status, Sexual Orientation, Religion, Age, Disability, Race, Traveller Community.</li>
+                         <li><strong>s.16(3):</strong> Duty to provide <em>Reasonable Accommodation</em> ("appropriate measures") for disability unless it causes a disproportionate burden.</li>
+                         <li><strong>s.85A:</strong> Shifting burden of proof once primary facts are established.</li>
+                       </ul>`,
+                tip: "Do not confuse with Equal Status Acts 2000–2018 (goods & services).",
+                quizAnswer: "Employment Equality Acts 1998–2021"
+            },
+            {
+                id: 5,
+                category: "Statutes & Years",
+                sublabel: "Working Hours, Rest & Leave Statute",
+                front: "Organisation of Working Time Act (Year & Core Sections)",
+                back: `<p><strong class="text-amber-400">Organisation of Working Time Act 1997</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Implements EU Working Time Directive (2003/88/EC).</li>
+                         <li><strong>ss.11–13:</strong> Daily rest (11h), rest breaks (15m/30m), weekly rest (24h).</li>
+                         <li><strong>s.15:</strong> 48-hour max average working week.</li>
+                         <li><strong>ss.19 & 21:</strong> 4 working weeks' annual leave & 10 public holidays.</li>
+                         <li><strong>s.25 & s.27:</strong> 3-year record keeping; WRC remedies up to 2 years' pay.</li>
+                       </ul>`,
+                tip: "Core statute for Exam Question 5.",
+                quizAnswer: "Organisation of Working Time Act 1997"
+            },
+            {
+                id: 6,
+                category: "Statutes & Years",
+                sublabel: "Whistleblowing Protection",
+                front: "Protected Disclosures Act (Year, Amendment & Key Sections)",
+                back: `<p><strong class="text-amber-400">Protected Disclosures Act 2014 (as amended 2022)</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>s.5:</strong> Defines protected disclosure (reasonable belief of relevant wrongdoing).</li>
+                         <li><strong>s.3 & s.12:</strong> Prohibits <em>penalisation</em> (demotion, transfer of duties, threats, dismissal).</li>
+                         <li><strong>s.5(8) & s.12(7C):</strong> Rebuttable presumptions favouring the whistleblower.</li>
+                         <li><strong>Schedule 2:</strong> Redress up to 260 weeks' (5 years') remuneration.</li>
+                       </ul>`,
+                tip: "Dismissal is NOT required to prove unlawful penalisation.",
+                quizAnswer: "Protected Disclosures Act 2014 (as amended 2022)"
+            },
+            {
+                id: 7,
+                category: "Statutes & Years",
+                sublabel: "Statutory Notice Periods",
+                front: "Minimum Notice and Terms of Employment Acts (Years & Scale)",
+                back: `<p><strong class="text-amber-400">Minimum Notice and Terms of Employment Acts 1973–2005</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Sets mandatory minimum notice based on continuous service:</li>
+                         <li>13 wks – 2 yrs: <strong>1 week</strong> | 2 – 5 yrs: <strong>2 weeks</strong></li>
+                         <li>5 – 10 yrs: <strong>4 weeks</strong> | 10 – 15 yrs: <strong>6 weeks</strong> | 15+ yrs: <strong>8 weeks</strong>.</li>
+                         <li>Does not apply when a fixed-term contract expires naturally on its agreed end date.</li>
+                       </ul>`,
+                tip: "Notice is waived only in genuine gross misconduct summary dismissals.",
+                quizAnswer: "Minimum Notice and Terms of Employment Acts 1973–2005"
+            },
+            {
+                id: 8,
+                category: "Statutes & Years",
+                sublabel: "Unlawful Wage Deductions",
+                front: "Payment of Wages Act (Year & Core Rule)",
+                back: `<p><strong class="text-amber-400">Payment of Wages Act 1991</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>s.5:</strong> Prohibits employers from making deductions from wages "properly payable" unless required by statute, authorized by contract, or consented to in writing in advance.</li>
+                         <li>Ex gratia / discretionary goodwill payments are NOT wages "properly payable".</li>
+                       </ul>`,
+                tip: "Referenced in Manning v 6Cats regarding ex gratia payments.",
+                quizAnswer: "Payment of Wages Act 1991"
+            },
+            {
+                id: 9,
+                category: "Statutes & Years",
+                sublabel: "Agency & EOR Workers",
+                front: "Temporary Agency Work Act (Year & Key Sections)",
+                back: `<p><strong class="text-amber-400">Temporary Agency Work Act 2012</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>s.2(4):</strong> Whoever pays the worker's wages (e.g., agency or Employer of Record) is the legal employer, even if the hirer directs day-to-day work.</li>
+                         <li><strong>s.6:</strong> Right to equal treatment in basic working and employment conditions as if hired directly by the hirer.</li>
+                       </ul>`,
+                tip: "Crucial for distinguishing legal employer from operational hirer.",
+                quizAnswer: "Temporary Agency Work Act 2012"
+            },
+            {
+                id: 10,
+                category: "Statutes & Years",
+                sublabel: "Maternity & Breastfeeding Protections",
+                front: "Maternity Protection Acts (Years & Core Entitlements)",
+                back: `<p><strong class="text-amber-400">Maternity Protection Acts 1994–2004</strong> (amended 2023 & 2024)</p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>26 weeks</strong> Ordinary Maternity Leave (State benefit) + <strong>16 weeks</strong> Additional unpaid leave.</li>
+                         <li>Paid time off for ante-natal/post-natal medical appointments; full annual leave accrual.</li>
+                         <li><strong>s.26:</strong> Right to return to exact same job; <strong>s.38:</strong> Dismissal during pregnancy/leave is void.</li>
+                         <li>Breastfeeding breaks (60 mins/day) up to <strong>104 weeks</strong> post-birth.</li>
+                       </ul>`,
+                tip: "Great second Act to pair with Employment Equality Acts in Q3.",
+                quizAnswer: "Maternity Protection Acts 1994–2004"
+            },
+            {
+                id: 11,
+                category: "Statutes & Years",
+                sublabel: "Parental & Carer's Leave Acts",
+                front: "Parental Leave Acts & Carer's Leave Act (Years & Entitlements)",
+                back: `<p><strong class="text-amber-400">Parental Leave Acts 1998–2023</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li><strong>26 weeks</strong> unpaid leave per child up to age 12 (age 16 if child has a disability). Requires 1 year's service & 6 weeks' notice.</li>
+                       </ul>
+                       <p class="mt-2"><strong class="text-amber-400">Carer's Leave Act 2001</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Up to <strong>104 weeks</strong> leave to care for a relevant person (1 year's service, 6 weeks' notice, accrues annual leave in first 13 weeks).</li>
+                       </ul>`,
+                tip: "Employers can postpone Parental Leave once for up to 6 months on business grounds.",
+                quizAnswer: "Parental Leave Acts 1998–2023 & Carer's Leave Act 2001"
+            },
+            {
+                id: 12,
+                category: "Statutes & Years",
+                sublabel: "Modern Flexible Work Legislation",
+                front: "Work Life Balance and Miscellaneous Provisions Act (Year & Scope)",
+                back: `<p><strong class="text-amber-400">Work Life Balance and Miscellaneous Provisions Act 2023</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Introduces statutory right to <strong>request remote working</strong> (all employees) and <strong>flexible working</strong> (parents/carers).</li>
+                         <li>Introduces <strong>5 days</strong> unpaid leave for medical care purposes and <strong>5 days</strong> paid domestic violence leave.</li>
+                         <li>Extends breastfeeding breaks under Maternity Protection legislation to 104 weeks (2 years).</li>
+                       </ul>`,
+                tip: "Mentioning 2023/2024 updates earns top marks for statutory currency.",
+                quizAnswer: "Work Life Balance and Miscellaneous Provisions Act 2023"
+            },
+            {
+                id: 13,
+                category: "Statutes & Years",
+                sublabel: "Disciplinary Procedure Standards",
+                front: "Industrial Relations Act 1990 (Code of Practice S.I. No. 146/2000)",
+                back: `<p><strong class="text-amber-400">Industrial Relations Act 1990 — Code of Practice on Grievance and Disciplinary Procedures (S.I. No. 146/2000)</strong></p>
+                       <ul class="list-disc pl-4 space-y-1 text-slate-200">
+                         <li>Sets benchmark standards for natural justice and fair procedures in Ireland:</li>
+                         <li>Clear written allegations in advance, right to respond, right to representation (colleague/union), progressive warnings, and an impartial appeal.</li>
+                       </ul>`,
+                tip: "WRC Adjudication Officers measure employer procedures directly against this Code.",
+                quizAnswer: "Industrial Relations Act 1990 (S.I. No. 146/2000)"
+            },
+
+            // --- CATEGORY 2: WRC CASE LAW (11 Cards) ---
+            {
+                id: 14,
+                category: "WRC Case Law",
+                sublabel: "Constructive Unfair Dismissal (2026)",
+                front: "Barry Flannery v Xerotech Ltd (ADJ-00056117)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Founder/CEO had IT and system access abruptly revoked without prior notice, formal allegations, or disciplinary investigation, prompting his resignation.</p>
+                       <p><strong class="text-amber-400">Held:</strong> Constructive unfair dismissal under s.1(b) UDA 1977–2015. Met both the <strong>Contract Test</strong> (repudiatory breach) and <strong>Reasonableness Test</strong>.</p>
+                       <p><strong class="text-amber-400">Award:</strong> Maximum 104 weeks' remuneration (<strong>€420,172</strong>).</p>`,
+                tip: "Use for constructive dismissal & breach of mutual trust and confidence.",
+                quizAnswer: "Barry Flannery v Xerotech Ltd (ADJ-00056117)"
+            },
+            {
+                id: 15,
+                category: "WRC Case Law",
+                sublabel: "Silence ≠ Resignation & Quantum (2026)",
+                front: "X Internet Unlimited Company v Gary Rooney (UDD2612 / ADJ-00044246)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Employee did not click "Yes" to Elon Musk's "Fork in the Road" ultimatum email. Company treated non-response as resignation.</p>
+                       <p><strong class="text-amber-400">Held:</strong> Silence is not resignation (<em>Sothern v Franks Charlesly</em>); resignation must be clear and unambiguous. Unfair dismissal upheld.</p>
+                       <p><strong class="text-amber-400">Award:</strong> Labour Court cut WRC's €550,131 award to <strong>€201,458</strong> (excluding discretionary bonuses & RSUs from statutory remuneration).</p>`,
+                tip: "Key authority on ambiguous resignations & what counts in s.7 compensation.",
+                quizAnswer: "X Internet Unlimited Company v Gary Rooney (UDD2612)"
+            },
+            {
+                id: 16,
+                category: "WRC Case Law",
+                sublabel: "Gross Misconduct, Proportionality & CCTV (2026)",
+                front: "Giorgio Romano v Avoca Handweavers Ltd (ADJ-00055610)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Head Chef with 17 years' clean service summarily dismissed over inaccurate food-chilling records, despite Avoca's own HSE report finding no food safety risk and recommending retraining.</p>
+                       <p><strong class="text-amber-400">Held:</strong> Unfair dismissal. Procedural flaws (no written warning of gross misconduct, poor online interpreter, no meeting notes, improper CCTV repurposing per <em>Doolin v DPC</em>) & sanction outside band of reasonable responses (<em>AIB v Purcell</em>).</p>
+                       <p><strong class="text-amber-400">Award:</strong> <strong>€40,000</strong> (reduced for employee contribution).</p>`,
+                tip: "Brilliant case for Q4 showing disproportionate dismissal & CCTV misuse.",
+                quizAnswer: "Giorgio Romano v Avoca Handweavers Ltd (ADJ-00055610)"
+            },
+            {
+                id: 17,
+                category: "WRC Case Law",
+                sublabel: "Objective Bias & Re-engagement Remedy (2026)",
+                front: "Stephen Loughran v Almac Pharma Services Ireland Ltd (ADJ-00059324)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Production operator dismissed for gross misconduct after a 6-second altercation with a delivery driver where he was struck first and acted in self-defence.</p>
+                       <p><strong class="text-amber-400">Held:</strong> Substantively and procedurally unfair. Same manager gathered evidence, investigated, and dismissed (breaching <em>Kelly v Minister for Agriculture</em> on objective bias).</p>
+                       <p><strong class="text-amber-400">Remedy:</strong> <strong>Re-engagement</strong> (no back pay; 15-month absence treated as unpaid suspension due to offensive language).</p>`,
+                tip: "Best case to cite in Q2 for 're-engagement' as a non-monetary WRC remedy.",
+                quizAnswer: "Stephen Loughran v Almac Pharma Services Ireland Ltd (ADJ-00059324)"
+            },
+            {
+                id: 18,
+                category: "WRC Case Law",
+                sublabel: "Fair Dismissal for Gross Misconduct (2026)",
+                front: "Maureen Brennan v Paddy Power (ADJ-00059466)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Retail Betting Assistant dismissed for 4 incidents of shared Arkle login credentials and falsified clock-in/attendance records.</p>
+                       <p><strong class="text-amber-400">Held:</strong> <strong>Fair dismissal</strong> (claim failed). Employer held genuine belief on reasonable grounds (<em>Bank of Ireland v Reilly</em>), used separate managers for investigation, disciplinary, and appeal, and dismissal fell within the band of reasonable responses.</p>`,
+                tip: "Use in Q4 to show an employer WINNING when fair procedures are followed.",
+                quizAnswer: "Maureen Brennan v Paddy Power (ADJ-00059466)"
+            },
+            {
+                id: 19,
+                category: "WRC Case Law",
+                sublabel: "Disability & Reasonable Accommodation",
+                front: "Laura Beresford v South Munster MABS (ADJ-00057297)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Employee diagnosed with vestibular migraine requested a 28-hour/4-day week supported by GP and Occupational Health evidence. Refused solely due to rigid external funding rules (17.5h or 35h contracts).</p>
+                       <p><strong class="text-amber-400">Held:</strong> Breach of <strong>s.16(3) Employment Equality Acts 1998–2021</strong>. Policy is not enough; employer failed to individually assess or trial options and proved no disproportionate burden.</p>
+                       <p><strong class="text-amber-400">Award:</strong> <strong>€20,000</strong> compensation + policy review.</p>`,
+                tip: "Do NOT cite in Q3 (Q3 says no cases), but great for Q2 Equality claims!",
+                quizAnswer: "Laura Beresford v South Munster MABS (ADJ-00057297)"
+            },
+            {
+                id: 20,
+                category: "WRC Case Law",
+                sublabel: "Whistleblowing Penalisation (2026)",
+                front: "Fiona O'Neill v WIDA (ADJ-00047295 & ADJ-00050890)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> Director of Services/acting CEO reported governance, bullying, and procurement concerns to board, HSE, and Charities Regulator. Employer appointed an interim CEO above her and stripped her duties.</p>
+                       <p><strong class="text-amber-400">Held:</strong> Unlawful penalisation under s.12 Protected Disclosures Act 2014 (as amended 2022). Dismissal is not required for penalisation.</p>
+                       <p><strong class="text-amber-400">Award:</strong> <strong>€323,240</strong> combined across 2 claims + corrective orders.</p>`,
+                tip: "Demonstrates non-dismissal penalisation & high statutory awards.",
+                quizAnswer: "Fiona O'Neill v WIDA (ADJ-00047295 & ADJ-00050890)"
+            },
+            {
+                id: 21,
+                category: "WRC Case Law",
+                sublabel: "Agency/EOR Employer Identity & Redundancy (2026)",
+                front: "Rebecca Manning v 6Cats Management Services Ltd (ADJ-00056342)",
+                back: `<p><strong class="text-amber-400">Facts:</strong> VFX supervisor in Ireland paid via Employer of Record (6Cats) while directed by UK studio Cinesite. Fixed-term contract expired.</p>
+                       <p><strong class="text-amber-400">Held:</strong> All claims failed. Under s.2(4) Temporary Agency Work Act 2012, 6Cats was the legal employer because it paid her wages. Under s.7 Redundancy Payments Act 1967, no proof 6Cats' staffing need fell.</p>`,
+                tip: "Cite in Q1 to explain s.7 Redundancy Payments Act 1967 requirement.",
+                quizAnswer: "Rebecca Manning v 6Cats Management Services Ltd (ADJ-00056342)"
+            },
+            {
+                id: 22,
+                category: "WRC Case Law",
+                sublabel: "Leading Precedent: Band of Reasonable Responses",
+                front: "AIB v Purcell [2012] & Looney & Co Ltd v Looney (UD843/1984)",
+                back: `<p><strong class="text-amber-400">Legal Test (Band of Reasonable Responses):</strong></p>
+                       <p>The WRC's role is NOT to ask whether the Adjudication Officer would have dismissed the employee, but whether the employer's decision fell within the <strong>band of reasonable responses</strong> of a reasonable employer in those circumstances (s.6(7) UDA 1977).</p>`,
+                tip: "Drop this test into every misconduct dismissal answer!",
+                quizAnswer: "AIB v Purcell [2012] / Looney v Looney"
+            },
+            {
+                id: 23,
+                category: "WRC Case Law",
+                sublabel: "Leading Precedents: CCTV & Objective Bias",
+                front: "Doolin v DPC [2022] IECA 117 & Kelly v Minister for Agriculture [2021] IESC 23",
+                back: `<p><strong class="text-amber-400">Doolin v Data Protection Commissioner [2022]:</strong> CCTV collected for security/safety cannot be repurposed for disciplinary action unless staff were clearly notified of that purpose.</p>
+                       <p><strong class="text-amber-400">Kelly v Minister for Agriculture [2021]:</strong> Supreme Court authority prohibiting objective bias and overlapping roles (investigator vs. decision-maker) in disciplinary processes.</p>`,
+                tip: "Both were relied upon in Romano v Avoca and Loughran v Almac.",
+                quizAnswer: "Doolin v DPC [2022] & Kelly v Minister for Agriculture [2021]"
+            },
+            {
+                id: 24,
+                category: "WRC Case Law",
+                sublabel: "Leading Precedent: Sham Pregnancy Redundancy",
+                front: "O'Brien v Persian Properties t/a O'Callaghan Hotels [2012]",
+                back: `<p><strong class="text-amber-400">Principle:</strong> Where an employee is dismissed under the guise of "restructuring" or redundancy shortly after disclosing pregnancy while her duties continue, the employer carries a heavy burden to prove termination was wholly unconnected to pregnancy.</p>`,
+                tip: "Great sham redundancy precedent from your Student Guide for Q1.",
+                quizAnswer: "O'Brien v Persian Properties [2012]"
+            },
+
+            // --- CATEGORY 3: TIME LIMITS & CAPS (6 Cards) ---
+            {
+                id: 25,
+                category: "Time Limits & Caps",
+                sublabel: "WRC & Labour Court Statutory Deadlines",
+                front: "WRC Filing Limit, Extension & Labour Court Appeal Time Limits",
+                back: `<ul class="list-disc pl-4 space-y-2 text-slate-200">
+                         <li><strong class="text-amber-400">6 Months:</strong> Standard time limit to submit a complaint to the WRC from the date of contravention/dismissal (s.41(6) Workplace Relations Act 2015).</li>
+                         <li><strong class="text-amber-400">12 Months:</strong> Maximum extension if the complainant proves <em>"reasonable cause"</em> for delay (s.41(8)).</li>
+                         <li><strong class="text-amber-400">42 Days:</strong> Time limit to appeal a WRC decision to the Labour Court (s.44).</li>
+                       </ul>`,
+                tip: "Missing the 6-month / 12-month rule costs easy marks in Q2 & Q5!",
+                quizAnswer: "6 months (extendable to 12 months); 42 days to appeal"
+            },
+            {
+                id: 26,
+                category: "Time Limits & Caps",
+                sublabel: "Unfair Dismissal Thresholds & Caps",
+                front: "Unfair Dismissals Acts 1977–2015: Qualifying Service, Written Reasons & Compensation Cap",
+                back: `<ul class="list-disc pl-4 space-y-2 text-slate-200">
+                         <li><strong class="text-amber-400">52 Weeks' Service:</strong> Required continuous service (s.2(1)(a)), EXCEPT for automatically unfair grounds (pregnancy, whistleblowing, trade union activity).</li>
+                         <li><strong class="text-amber-400">14 Days (s.14):</strong> Employer must provide written reasons for dismissal within 14 days of request.</li>
+                         <li><strong class="text-amber-400">104 Weeks' Pay:</strong> Maximum statutory compensation for actual/future financial loss (s.7).</li>
+                       </ul>`,
+                tip: "If no financial loss is suffered, UDA compensation can be capped at 4 weeks' pay.",
+                quizAnswer: "52 weeks service; 14 days written reasons; 104 weeks pay cap"
+            },
+            {
+                id: 27,
+                category: "Time Limits & Caps",
+                sublabel: "Equality & Whistleblowing Compensation Caps",
+                front: "Maximum WRC Compensation: Employment Equality Acts vs. Protected Disclosures Act",
+                back: `<ul class="list-disc pl-4 space-y-2 text-slate-200">
+                         <li><strong class="text-amber-400">Employment Equality Acts 1998–2021 (s.82):</strong> Up to <strong>2 years' remuneration or €40,000</strong> (whichever is greater). Does NOT require strict proof of financial loss.</li>
+                         <li><strong class="text-amber-400">Protected Disclosures Act 2014 (Sch. 2):</strong> Up to <strong>260 weeks' (5 years') remuneration</strong> for whistleblowing penalisation.</li>
+                       </ul>`,
+                tip: "Note why Equality claims are strategic: injury to feelings is compensated even without financial loss.",
+                quizAnswer: "Equality: 2 years or €40,000 | Protected Disclosures: 260 weeks"
+            },
+            {
+                id: 28,
+                category: "Time Limits & Caps",
+                sublabel: "Statutory Redundancy Calculation & Cap",
+                front: "Redundancy Payments Acts 1967–2014: Service Threshold, Formula & Weekly Cap",
+                back: `<ul class="list-disc pl-4 space-y-2 text-slate-200">
+                         <li><strong class="text-amber-400">Qualifying Service:</strong> 2 years' (104 weeks') continuous service.</li>
+                         <li><strong class="text-amber-400">Formula:</strong> 2 weeks' gross pay per year of service + 1 bonus week.</li>
+                         <li><strong class="text-amber-400">Weekly Cap:</strong> Capped at <strong>€600 per week</strong> (€31,200/year).</li>
+                       </ul>`,
+                tip: "Remember: Statutory redundancy is tax-free.",
+                quizAnswer: "2 years service; 2 weeks/year + 1 bonus week; €600/week cap"
+            },
+            {
+                id: 29,
+                category: "Time Limits & Caps",
+                sublabel: "OWTA 1997 Rest & Working Hour Limits",
+                front: "Organisation of Working Time Act 1997: Daily Rest, Breaks, Weekly Rest & Max Week",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Daily Rest (s.11):</strong> 11 consecutive hours in every 24-hour period.</li>
+                         <li><strong class="text-amber-400">Rest Breaks (s.12):</strong> 15 mins after 4.5 hours worked; 30 mins after 6 hours worked.</li>
+                         <li><strong class="text-amber-400">Weekly Rest (s.13):</strong> 24 consecutive hours per 7-day period.</li>
+                         <li><strong class="text-amber-400">Max Working Week (s.15):</strong> 48 hours average (over 4 months).</li>
+                       </ul>`,
+                tip: "Memorize every single number here for Question 5!",
+                quizAnswer: "11h daily rest; 15m/30m breaks; 24h weekly rest; 48h max week"
+            },
+            {
+                id: 30,
+                category: "Time Limits & Caps",
+                sublabel: "OWTA 1997 Leave, Records & Redress",
+                front: "Organisation of Working Time Act 1997: Annual Leave, Public Holidays, Records & Redress",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Annual Leave (s.19):</strong> 4 working weeks (for 1,365+ hours worked in leave year).</li>
+                         <li><strong class="text-amber-400">Public Holidays (s.21):</strong> 10 public holidays per year.</li>
+                         <li><strong class="text-amber-400">Records (s.25):</strong> Employer must retain working time records for <strong>3 years</strong> (failure shifts burden of proof).</li>
+                         <li><strong class="text-amber-400">Redress (s.27):</strong> Compliance order + up to <strong>2 years' remuneration</strong>.</li>
+                       </ul>`,
+                tip: "Leave year runs 1 April to 31 March — 6-month WRC clock starts 31 March.",
+                quizAnswer: "4 wks leave; 10 public holidays; 3 yrs records; 2 yrs pay redress"
+            },
+
+            // --- CATEGORY 4: EXAM Q1–Q5 BLUEPRINTS (6 Cards) ---
+            {
+                id: 31,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 1 Blueprint",
+                front: "Q1: Redundancy Scenario — Procedural Failures, Acts & Case Law",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Acts:</strong> Redundancy Payments Acts 1967–2014 (s.7) & Unfair Dismissals Acts 1977–2015 (s.6(4)(c), s.6(7)).</li>
+                         <li><strong class="text-amber-400">Procedural Failures:</strong> No meaningful consultation prior to decision; no objective selection matrix (e.g., LIFO/skills); failure to explore alternative roles; sham redundancy (hiring replacement); no appeal.</li>
+                         <li><strong class="text-amber-400">Cases:</strong> <em>Manning v 6Cats</em> (s.7 genuine diminution test) or <em>O'Brien v Persian Properties</em> (sham restructuring).</li>
+                       </ul>`,
+                tip: "Structure Q1 as: Issue -> Legislation -> Procedural Failures -> Case Application.",
+                quizAnswer: "RPA 1967–2014 & UDA 1977–2015; consultation, selection matrix & alternatives"
+            },
+            {
+                id: 32,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 2 Blueprint",
+                front: "Q2: WRC Claims, Time Limits, Remedies & Case Law",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Claims (s.41 WRA 2015):</strong> Unfair dismissal, equality/discrimination, wages, working time, redundancy, whistleblowing.</li>
+                         <li><strong class="text-amber-400">Time Limits:</strong> 6 months from breach (extendable to 12 months for reasonable cause); 42 days to appeal to Labour Court.</li>
+                         <li><strong class="text-amber-400">Remedies:</strong> Reinstatement, Re-engagement, or Compensation (up to 104 weeks UDA; 2 yrs/€40k Equality; 260 wks Protected Disclosures).</li>
+                         <li><strong class="text-amber-400">Case:</strong> <em>Loughran v Almac</em> (re-engagement) or <em>Flannery v Xerotech</em> (€420k max cap).</li>
+                       </ul>`,
+                tip: "List ALL three UDA remedies (Reinstatement, Re-engagement, Compensation)!",
+                quizAnswer: "6m limit (12m extension); Reinstatement, Re-engagement & Compensation"
+            },
+            {
+                id: 33,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 3 Blueprint (Guaranteed Question!)",
+                front: "Q3: Discrimination Scenario — Structure (NO Case Example Needed)",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">1. Name 2 Acts:</strong> <em>Employment Equality Acts 1998–2021</em> + relevant second Act (<em>Maternity Protection Acts 1994–2004</em>, <em>Parental Leave Acts 1998–2023</em>, <em>Work Life Balance Act 2023</em>, or <em>UDA 1977–2015</em>).</li>
+                         <li><strong class="text-amber-400">2. Key Principles:</strong> 9 grounds, direct/indirect discrimination, harassment, s.16(3) reasonable accommodation, s.85A shifting burden of proof + second Act protections.</li>
+                         <li><strong class="text-amber-400">3. Advise Person:</strong> Identify discriminatory acts in scenario, advise on grievance, evidence gathering, and 6-month WRC claim (s.82 redress: 2 yrs' pay or €40k).</li>
+                       </ul>`,
+                tip: "Prompt explicitly says NO case needed — spend time on detailed statutory advice!",
+                quizAnswer: "Employment Equality Acts 1998–2021 + 2nd Act; Principles; Discriminatory Advice (No Case)"
+            },
+            {
+                id: 34,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 4 Blueprint (Part 1)",
+                front: "Q4: Legal Ways to Dismiss & Key Procedural Considerations",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Legal Grounds (s.6(4) UDA 1977–2015):</strong> Capability/competence, Conduct (ordinary vs. gross), Genuine Redundancy, Statutory illegality, Other substantial grounds, Fixed-term expiry/justified retirement.</li>
+                         <li><strong class="text-amber-400">Procedures (S.I. 146/2000):</strong> Separate investigator, decision-maker & appeal officer; written notice of allegations & dismissal risk; right to reply & representation; consider mitigation/service.</li>
+                       </ul>`,
+                tip: "Always separate substantive fairness (grounds) from procedural fairness (process).",
+                quizAnswer: "Capability, Conduct, Redundancy, Illegality + Natural Justice (S.I. 146/2000)"
+            },
+            {
+                id: 35,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 4 Blueprint (Part 2)",
+                front: "Q4: Employer Risks on Termination & Case Law Choice",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">Employer Risks:</strong> Compensation up to 104 weeks' pay (s.7); forced reinstatement/re-engagement; legal fees & management time; public reputational damage; GDPR/CCTV complaints.</li>
+                         <li><strong class="text-amber-400">1 Case to Include:</strong> <em>Brennan v Paddy Power</em> (fair gross misconduct dismissal via clean process) OR <em>Romano v Avoca</em> (unfair dismissal due to procedural flaws & disproportionate sanction).</li>
+                       </ul>`,
+                tip: "Mention both financial risks (104-week cap) and operational risks (re-engagement).",
+                quizAnswer: "104-week compensation, re-engagement, reputational/legal costs + Brennan or Romano"
+            },
+            {
+                id: 36,
+                category: "Exam Q1–Q5 Blueprints",
+                sublabel: "Exam Question 5 Blueprint",
+                front: "Q5: Organisation of Working Time Act 1997 — 3 Breaches, Limits & Remedies",
+                back: `<ul class="list-disc pl-4 space-y-1.5 text-slate-200">
+                         <li><strong class="text-amber-400">3 Breaches:</strong> (1) Denial of daily rest (11h, s.11) & rest breaks (15m/30m, s.12); (2) Exceeding 48-hour average working week (s.15); (3) Denial of 4 weeks' annual leave (s.19) or 10 public holidays (s.21) + failure to keep 3-year records (s.25).</li>
+                         <li><strong class="text-amber-400">Time Limit:</strong> 6 months to WRC under s.41 WRA 2015 (12 months for reasonable cause).</li>
+                         <li><strong class="text-amber-400">Remedies (s.27):</strong> Compliance direction + compensation up to <strong>2 years' remuneration</strong>.</li>
+                       </ul>`,
+                tip: "Cite exact sections: s.11, s.12, s.15, s.19, s.21, s.25, and s.27!",
+                quizAnswer: "Rest breaks (ss.11–12), 48h week (s.15), Leave/Holidays (ss.19/21); 6m limit; s.27 remedies"
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE & STORAGE
+        // ==========================================
+        let currentCategory = 'All';
+        let learningOnly = false;
+        let activeDeck = [...FLASHCARDS];
+        let currentIndex = 0;
+        let isFlipped = false;
+        let currentMode = 'flashcards';
+
+        // Load mastered card IDs from localStorage
+        let masteredIds = new Set(JSON.parse(localStorage.getItem('irish_emp_law_mastered') || '[]'));
+
+        // Quiz state
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        // ==========================================
+        // 3. CORE FLASHCARD FUNCTIONS
+        // ==========================================
+        function saveMastery() {
+            localStorage.setItem('irish_emp_law_mastered', JSON.stringify([...masteredIds]));
+            updateMasteryUI();
+        }
+
+        function updateMasteryUI() {
+            const total = FLASHCARDS.length;
+            const masteredCount = masteredIds.size;
+            const pct = Math.round((masteredCount / total) * 100);
+            document.getElementById('mastery-stats').textContent = `${masteredCount} / ${total} Mastered (${pct}%)`;
+            document.getElementById('mastery-bar').style.width = `${pct}%`;
+        }
+
+        function filterDeck(preserveOrder = false) {
+            let filtered = FLASHCARDS.filter(card => {
+                const catMatch = currentCategory === 'All' || card.category === currentCategory;
+                const learnMatch = !learningOnly || !masteredIds.has(card.id);
+                return catMatch && learnMatch;
+            });
+
+            if (preserveOrder && activeDeck.length > 0) {
+                const validIds = new Set(filtered.map(c => c.id));
+                const kept = activeDeck.filter(c => validIds.has(c.id));
+                const existingIds = new Set(kept.map(c => c.id));
+                const added = filtered.filter(c => !existingIds.has(c.id));
+                activeDeck = [...kept, ...added];
+            } else {
+                activeDeck = filtered;
+            }
+
+            if (currentIndex >= activeDeck.length) {
+                currentIndex = Math.max(0, activeDeck.length - 1);
+            }
+
+            renderCard();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            // Update active pill styling
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-white transition shadow-sm";
+                } else {
+                    btn.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+                }
+            });
+
+            currentIndex = 0;
+            filterDeck(false);
+            if (currentMode === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        function toggleLearningOnly() {
+            learningOnly = document.getElementById('toggle-learning-only').checked;
+            currentIndex = 0;
+            filterDeck(false);
+        }
+
+        function renderCard() {
+            const emptyState = document.getElementById('empty-state');
+            const cardStage = document.getElementById('card-stage');
+
+            if (activeDeck.length === 0) {
+                emptyState.classList.remove('hidden');
+                cardStage.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            cardStage.classList.remove('hidden');
+
+            // Reset flip state cleanly when switching cards
+            isFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            const card = activeDeck[currentIndex];
+            const isMastered = masteredIds.has(card.id);
+
+            document.getElementById('card-counter').textContent = `Card ${currentIndex + 1} of ${activeDeck.length}`;
+            document.getElementById('front-badge').textContent = card.category;
+            document.getElementById('front-sublabel').textContent = card.sublabel;
+            document.getElementById('front-text').textContent = card.front;
+
+            document.getElementById('back-badge').textContent = `${card.category} • Answer`;
+            document.getElementById('back-text').innerHTML = card.back;
+            document.getElementById('back-tip').innerHTML = `<i class="fa-solid fa-lightbulb mr-1"></i>${card.tip}`;
+
+            // Update confidence pill & button highlights
+            const statusPill = document.getElementById('front-status-pill');
+            const btnLearn = document.getElementById('btn-still-learning');
+            const btnMaster = document.getElementById('btn-mastered');
+
+            if (isMastered) {
+                statusPill.textContent = "Mastered";
+                statusPill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
+                btnMaster.classList.add('ring-2', 'ring-emerald-300', 'ring-offset-1');
+                btnLearn.classList.remove('ring-2', 'ring-amber-300', 'ring-offset-1');
+            } else {
+                statusPill.textContent = "Still Learning";
+                statusPill.className = "px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200/80";
+                btnLearn.classList.add('ring-2', 'ring-amber-300', 'ring-offset-1');
+                btnMaster.classList.remove('ring-2', 'ring-emerald-300', 'ring-offset-1');
+            }
+        }
+
+        function flipCard() {
+            if (activeDeck.length === 0) return;
+            isFlipped = !isFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            if (activeDeck.length === 0) return;
+            currentIndex = (currentIndex + 1) % activeDeck.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            if (activeDeck.length === 0) return;
+            currentIndex = (currentIndex - 1 + activeDeck.length) % activeDeck.length;
+            renderCard();
+        }
+
+        function shuffleDeck() {
+            if (activeDeck.length <= 1) return;
+            for (let i = activeDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [activeDeck[i], activeDeck[j]] = [activeDeck[j], activeDeck[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+        }
+
+        function markConfidence(mastered) {
+            if (activeDeck.length === 0) return;
+            const card = activeDeck[currentIndex];
+            if (mastered) {
+                masteredIds.add(card.id);
+            } else {
+                masteredIds.delete(card.id);
+            }
+            saveMastery();
+
+            if (learningOnly && mastered) {
+                filterDeck(true);
+            } else {
+                renderCard();
+                // Automatically advance to next card after brief feedback
+                setTimeout(() => {
+                    nextCard();
+                }, 220);
+            }
+        }
+
+        function resetProgress() {
+            masteredIds.clear();
+            saveMastery();
+            filterDeck(true);
+        }
+
+        // ==========================================
+        // 4. MODE SWITCHING & QUICK QUIZ ENGINE
+        // ==========================================
+        function switchMode(mode) {
+            currentMode = mode;
+            const tabFlash = document.getElementById('tab-flashcards');
+            const tabQuiz = document.getElementById('tab-quiz');
+            const viewFlash = document.getElementById('view-flashcards');
+            const viewQuiz = document.getElementById('view-quiz');
+            const learningWrapper = document.getElementById('learning-toggle-wrapper');
+
+            if (mode === 'flashcards') {
+                tabFlash.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm";
+                tabQuiz.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+                viewFlash.classList.remove('hidden');
+                viewQuiz.classList.add('hidden');
+                learningWrapper.classList.remove('hidden');
+                renderCard();
+            } else {
+                tabQuiz.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-amber-500 text-slate-950 shadow-sm";
+                tabFlash.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white";
+                viewFlash.classList.add('hidden');
+                viewQuiz.classList.remove('hidden');
+                learningWrapper.classList.add('hidden');
+                startQuiz();
+            }
+        }
+
+        function startQuiz() {
+            // Pool from selected category (or all cards if fewer than 4 in category)
+            let pool = currentCategory === 'All'
+                ? [...FLASHCARDS]
+                : FLASHCARDS.filter(c => c.category === currentCategory);
+
+            if (pool.length < 4) {
+                pool = [...FLASHCARDS];
+            }
+
+            // Shuffle pool and take up to 10 questions
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            quizQuestions = pool.slice(0, Math.min(10, pool.length));
+            quizIndex = 0;
+            quizScore = 0;
+
+            document.getElementById('quiz-summary-area').classList.add('hidden');
+            document.getElementById('quiz-active-area').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const qCard = quizQuestions[quizIndex];
+
+            document.getElementById('quiz-category-label').textContent = `${qCard.category} • Quick Self-Test`;
+            document.getElementById('quiz-progress-text').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${quizIndex}`;
+            document.getElementById('quiz-prompt-type').textContent = qCard.sublabel;
+            document.getElementById('quiz-question-text').textContent = qCard.front;
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            // Build 3 distractors preferably from same category, fallback to all cards
+            let distractorPool = FLASHCARDS.filter(c => c.id !== qCard.id && c.category === qCard.category);
+            if (distractorPool.length < 3) {
+                distractorPool = FLASHCARDS.filter(c => c.id !== qCard.id);
+            }
+            for (let i = distractorPool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [distractorPool[i], distractorPool[j]] = [distractorPool[j], distractorPool[i]];
+            }
+
+            const options = [
+                { text: qCard.quizAnswer, isCorrect: true },
+                { text: distractorPool[0].quizAnswer, isCorrect: false },
+                { text: distractorPool[1].quizAnswer, isCorrect: false },
+                { text: distractorPool[2].quizAnswer, isCorrect: false }
+            ];
+
+            // Shuffle options
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-400 bg-white transition flex items-start gap-3 text-sm font-medium text-slate-800";
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                    <span class="flex-1">${opt.text}</span>
+                `;
+                btn.onclick = () => handleQuizAnswer(btn, opt.isCorrect, qCard);
+                btn.dataset.correct = opt.isCorrect;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedBtn, isCorrect, qCard) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            if (isCorrect) {
+                quizScore++;
+            }
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${quizIndex + 1}`;
+
+            // Style all option buttons
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.disabled = true;
+                const btnCorrect = btn.dataset.correct === 'true';
+                if (btnCorrect) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold flex items-start gap-3 text-sm";
+                    btn.querySelector('span:first-child').className = "w-6 h-6 rounded-lg bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                } else if (btn === selectedBtn && !isCorrect) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-950 font-medium flex items-start gap-3 text-sm";
+                    btn.querySelector('span:first-child').className = "w-6 h-6 rounded-lg bg-rose-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5";
+                } else {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50 text-slate-400 flex items-start gap-3 text-sm opacity-75";
+                }
+            });
+
+            // Show detailed explanation from flashcard back
+            const feedback = document.getElementById('quiz-feedback');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbDetail = document.getElementById('quiz-feedback-detail');
+
+            feedback.classList.remove('hidden');
+            if (isCorrect) {
+                feedback.className = "rounded-2xl p-4 text-sm border border-emerald-200 bg-emerald-50/70 text-emerald-950";
+                fbTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Correct!`;
+            } else {
+                feedback.className = "rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50/70 text-rose-950";
+                fbTitle.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-1.5"></i>Review Key Detail:`;
+            }
+
+            // Strip dark-mode amber text class for light feedback card readability
+            fbDetail.innerHTML = qCard.back.replace(/text-amber-400/g, 'text-slate-900').replace(/text-slate-200/g, 'text-slate-700');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.querySelector('span').textContent = (quizIndex + 1 < quizQuestions.length) ? 'Next Question' : 'See Results';
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            if (quizIndex < quizQuestions.length) {
+                renderQuizQuestion();
+            } else {
+                document.getElementById('quiz-active-area').classList.add('hidden');
+                document.getElementById('quiz-summary-area').classList.remove('hidden');
+                const pct = Math.round((quizScore / quizQuestions.length) * 100);
+                document.getElementById('quiz-final-score').textContent = `You scored ${quizScore} out of ${quizQuestions.length} (${pct}%).`;
+            }
+        }
+
+        // ==========================================
+        // 5. KEYBOARD SHORTCUTS & INITIALIZATION
+        // ==========================================
+        document.addEventListener('keydown', (e) => {
+            if (currentMode !== 'flashcards') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === 'ArrowRight') {
+                e.preventDefault();
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                e.preventDefault();
+                prevCard();
+            }
+        });
+
+        // Initialize app on load
+        window.addEventListener('DOMContentLoaded', () => {
+            updateMasteryUI();
+            renderCard();
+        });
+    </script>
+</body>
+</html>
